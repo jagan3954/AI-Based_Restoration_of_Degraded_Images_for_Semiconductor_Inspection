@@ -1,0 +1,6 @@
+train/
+__MACOSX/
+train/
+__MACOSX/
+*.pyc
+__pycache__/
