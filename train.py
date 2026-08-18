@@ -105,7 +105,13 @@ def main():
                 pred = model(lr_img)
                 loss, l1_val, ssim_val = combined_loss(pred, gt_img)
 
+            if not torch.isfinite(loss):
+                print(f"  WARNING: non-finite loss ({loss.item()}), skipping this batch")
+                continue
+
             scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             scaler.step(optimizer)
             scaler.update()
 
