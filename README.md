@@ -91,6 +91,10 @@ To reproduce the PSNR/SSIM/LPIPS numbers above and regenerate the comparison ima
 ```bash
 python check_predictions.py --data_root train --weights checkpoints_v3/best_model.pt --n_samples 4
 ```
+## OUTPUT TEST:
+![alt text](<Screenshot 2026-08-17 180620.png>)
+### IMAGE
+![alt text](predictions_check-1.png)
 
 ## Repository contents
 
